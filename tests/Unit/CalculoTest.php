@@ -1,6 +1,9 @@
 <?php
 
 use App\Services\Calculos;
+use PHPUnit\Framework\TestCase;
+
+uses(TestCase::class);
 
 describe('Teste do serviço de calculos matemáticos', function(){
     test('testa se consegue somar 2 numeros inteiros', function(){
@@ -17,6 +20,8 @@ describe('Teste do serviço de calculos matemáticos', function(){
             ->toBeGreaterThan(2)
             ->toBeLessThan(4)
             ->toBeBetween(2, 4);
+
+        $this->assertEquals(3, $resultado);
     });
     
     it('testa se consegue somar 2 numeros inteiros', function(){
