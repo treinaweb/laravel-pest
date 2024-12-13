@@ -42,4 +42,24 @@ describe('Teste do serviço de calculos matemáticos', function(){
         expect($resultado)
             ->toBe(1);
     });
+
+    test('verifica se consegue fazer 2 operacoes em seguida', function(){
+        //Arrange
+        $calculosService = new Calculos;
+    
+        //Act
+        $resultadoSoma = $calculosService->somar(2, 8);
+
+        $resultadoSubtracao = $calculosService->subtrair($resultadoSoma, 5);
+
+        //Asserts
+        expect($resultadoSoma)
+            ->not->toBeNull()
+            ->toBe(10)
+            ->not->toBeString()
+            ->and($resultadoSubtracao)
+                ->toBe(5)
+                ->toBeInt()
+                ->not->toBeString();
+    });
 });
