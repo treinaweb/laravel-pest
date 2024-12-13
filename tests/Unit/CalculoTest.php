@@ -12,7 +12,11 @@ describe('Teste do serviço de calculos matemáticos', function(){
     
         //Asserts
         expect($resultado)
-            ->toBe(3);
+            ->toBe(3)
+            ->toBeInt()
+            ->toBeGreaterThan(2)
+            ->toBeLessThan(4)
+            ->toBeBetween(2, 4);
     });
     
     it('testa se consegue somar 2 numeros inteiros', function(){
