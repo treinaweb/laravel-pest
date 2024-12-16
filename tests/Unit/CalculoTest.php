@@ -9,7 +9,7 @@ describe('Teste do serviço de calculos matemáticos', function(){
     test('testa se consegue somar 2 numeros inteiros', function(){
         //Arrange
         //Act
-        $resultado = $this->calculosService->somar(1, 2);
+        $resultado = somarUmMaisDois();
     
         //Asserts
         expect($resultado)
@@ -25,7 +25,7 @@ describe('Teste do serviço de calculos matemáticos', function(){
     it('testa se consegue somar 2 numeros inteiros', function(){
         //Arrange
         //Act
-        $resultado = $this->calculosService->somar(1, 2);
+        $resultado = somarUmMaisDois();
     
         //Asserts
         expect($resultado)

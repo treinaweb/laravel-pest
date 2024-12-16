@@ -8,7 +8,7 @@ uses(TestCase::class);
 test('teste de teste', function(){
     //Arrange
     //Act
-    $resultado = $this->calculosService->somar(1, 2);
+    $resultado = somarUmMaisDois();
 
     //Asserts
     expect($resultado)
