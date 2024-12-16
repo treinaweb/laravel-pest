@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\Calculos;
+use function Pest\Laravel\{get};
 
 it('Verifica se soma 2 numeros corretamente via rota', function () {
     //Arrange
@@ -14,7 +15,7 @@ it('Verifica se soma 2 numeros corretamente via rota', function () {
     $url = '/somar?num1=10&num2=20';
 
     //Act
-    $response = $this->get($url);
+    $response = get($url);
 
     //Asserts
     expect($response->status())->toBe(200);
