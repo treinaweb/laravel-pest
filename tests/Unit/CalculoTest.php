@@ -5,13 +5,15 @@ use PHPUnit\Framework\TestCase;
 
 uses(TestCase::class);
 
+beforeEach(function(){
+    $this->calculosService = new Calculos;
+});
+
 describe('Teste do serviço de calculos matemáticos', function(){
     test('testa se consegue somar 2 numeros inteiros', function(){
         //Arrange
-        $calculosService = new Calculos;
-    
         //Act
-        $resultado = $calculosService->somar(1, 2);
+        $resultado = $this->calculosService->somar(1, 2);
     
         //Asserts
         expect($resultado)
@@ -26,10 +28,8 @@ describe('Teste do serviço de calculos matemáticos', function(){
     
     it('testa se consegue somar 2 numeros inteiros', function(){
         //Arrange
-        $calculosService = new Calculos;
-    
         //Act
-        $resultado = $calculosService->somar(1, 2);
+        $resultado = $this->calculosService->somar(1, 2);
     
         //Asserts
         expect($resultado)
@@ -38,10 +38,8 @@ describe('Teste do serviço de calculos matemáticos', function(){
 
     test('testa se consegue subtrair 2 numeros inteiros', function(){
         //Arrange
-        $calculosService = new Calculos;
-    
         //Act
-        $resultado = $calculosService->subtrair(2, 1);
+        $resultado = $this->calculosService->subtrair(2, 1);
     
         //Asserts
         expect($resultado)
@@ -50,12 +48,10 @@ describe('Teste do serviço de calculos matemáticos', function(){
 
     test('verifica se consegue fazer 2 operacoes em seguida', function(){
         //Arrange
-        $calculosService = new Calculos;
-    
         //Act
-        $resultadoSoma = $calculosService->somar(2, 8);
+        $resultadoSoma = $this->calculosService->somar(2, 8);
 
-        $resultadoSubtracao = $calculosService->subtrair($resultadoSoma, 5);
+        $resultadoSubtracao = $this->calculosService->subtrair($resultadoSoma, 5);
 
         //Asserts
         expect($resultadoSoma)
@@ -67,4 +63,20 @@ describe('Teste do serviço de calculos matemáticos', function(){
                 ->toBeInt()
                 ->not->toBeString();
     });
+});
+
+test('teste de teste', function(){
+    //Arrange
+    //Act
+    $resultado = $this->calculosService->somar(1, 2);
+
+    //Asserts
+    expect($resultado)
+        ->toBe(3)
+        ->toBeInt()
+        ->toBeGreaterThan(2)
+        ->toBeLessThan(4)
+        ->toBeBetween(2, 4);
+
+    $this->assertEquals(3, $resultado);
 });
