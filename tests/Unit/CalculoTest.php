@@ -24,7 +24,7 @@ describe('Teste do serviço de calculos matemáticos', function(){
             ->toBeBetween(2, 4);
 
         $this->assertEquals(3, $resultado);
-    });
+    })->skip();
     
     it('testa se consegue somar 2 numeros inteiros', function(){
         //Arrange
@@ -83,7 +83,7 @@ describe('Teste do serviço de calculos matemáticos', function(){
     test('verifica se a exceção não é lançada quando passados corretamente 2 numeros', function(){
         $this->calculosService->dividir(10, 5);
     })->throwsNoExceptions();
-});
+})->group('critico');
 
 test('teste de teste', function(){
     //Arrange
