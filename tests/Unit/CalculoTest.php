@@ -63,6 +63,26 @@ describe('Teste do serviço de calculos matemáticos', function(){
                 ->toBeInt()
                 ->not->toBeString();
     });
+
+    test('verifica se consegue dividir corretamente 2 numeros', function(){
+        $resultado = $this->calculosService->dividir(10, 5);
+
+        expect($resultado)->toBe(2.0);
+    });
+
+    test('verifica se lança a exceção quando o divisor é zero', function(){
+        $this->calculosService->dividir(10, 0);
+    })->throws(\InvalidArgumentException::class, "Divisor não pode ser zero.");
+
+    test('verifica se lança a exceção quando o divisor é zero 2', function(){
+        expect(function(){
+            $this->calculosService->dividir(10, 0);
+        })->toThrow(\InvalidArgumentException::class, "Divisor não pode ser zero.");
+    });
+
+    test('verifica se a exceção não é lançada quando passados corretamente 2 numeros', function(){
+        $this->calculosService->dividir(10, 5);
+    })->throwsNoExceptions();
 });
 
 test('teste de teste', function(){
