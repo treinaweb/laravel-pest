@@ -36,15 +36,15 @@ describe('Teste do serviço de calculos matemáticos', function(){
             ->toBe(3);
     });
 
-    test('testa se consegue subtrair 2 numeros inteiros', function(){
+    test('testa se consegue subtrair 2 numeros inteiros', function($num1, $num2, $resultadoEsperado){
         //Arrange
         //Act
-        $resultado = $this->calculosService->subtrair(2, 1);
+        $resultado = $this->calculosService->subtrair($num1, $num2);
     
         //Asserts
         expect($resultado)
-            ->toBe(1);
-    });
+            ->toBe($resultadoEsperado);
+    })->with('operacoes');
 
     test('verifica se consegue fazer 2 operacoes em seguida', function(){
         //Arrange
