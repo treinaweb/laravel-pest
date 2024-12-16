@@ -12,11 +12,7 @@ test('teste de teste', function(){
 
     //Asserts
     expect($resultado)
-        ->toBe(3)
-        ->toBeInt()
-        ->toBeGreaterThan(2)
-        ->toBeLessThan(4)
-        ->toBeBetween(2, 4);
+        ->toBeCustomValid(3);
 
     $this->assertEquals(3, $resultado);
 });
