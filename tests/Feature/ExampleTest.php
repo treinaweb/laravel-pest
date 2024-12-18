@@ -23,3 +23,9 @@ it('Verifica se soma 2 numeros corretamente via rota', function () {
         ->json()
         ->resultado->toBe(30);
 });
+
+test('Verifica o conteudo da view welcome', function(){
+    $response = get('/');
+
+    expect($response)->toMatchSnapshot();
+});

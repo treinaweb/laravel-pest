@@ -11,3 +11,7 @@ Route::get('/somar', function (Calculos $calculoService) {
 
     return ['resultado' => $resultadoSoma];
 });
+
+Route::get('/', function(){
+    return view('welcome');
+});
